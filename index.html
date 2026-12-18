@@ -19,7 +19,12 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Poppins,sans-serif;co
 .bar i{display:block;height:100%;width:0;background:var(--turq);transition:width .35s}
 .bar.done i{width:100%}
 .top{position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;z-index:5}
-.top img{height:30px;background:#fff;border-radius:16px;padding:3px 10px}
+.top img{height:30px;background:#fff;border-radius:16px;padding:3px 10px;transition:height .35s,padding .35s}
+.app.first .top{justify-content:center}.app.first .top img{height:64px;padding:6px 18px;border-radius:22px;box-shadow:0 3px 10px rgba(31,42,92,.12)}.app.first .brand{display:none}
+.app.first .slide.on{padding-top:calc(env(safe-area-inset-top) + 104px)}
+.card.sm{padding:10px 12px;margin-bottom:8px}.card.sm .ic{flex-basis:36px;height:36px;font-size:19px}
+.proj{background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px}.proj .pt{font-weight:900;color:var(--gold);font-size:14px;margin-bottom:6px}
+.proj .pi{font-size:13.5px;line-height:1.35;padding:5px 0;border-top:1px solid rgba(255,255,255,.12)}.proj .pi:first-of-type{border-top:0}.proj .pi b{color:#7fd3f7}
 .brand{font-weight:900;font-style:italic;font-size:15px;letter-spacing:.2px}
 .brand .c{color:var(--turq);font-size:11px;margin-right:3px}.brand .n{color:var(--indigo)}.brand .a{color:var(--turq)}
 .slides{position:absolute;inset:0}
@@ -135,11 +140,14 @@ p.lead{font-size:16px;line-height:1.45;color:var(--indigo);margin-bottom:14px}
     <!-- 5 Le club -->
     <section class="slide">
       <div class="numo"><img class="rb" src="robot.png" alt="Robot du Club NumIA"><div class="say">Le Club NumIA, c’est le club du numérique et de l’IA au GSFA</div></div>
-      <h2>Qui tient <em>ce stand ?</em></h2>
-      <div class="card"><div class="ic">🧒</div><div><b><span class="tag">KIDS</span>CM1 · CM2 · 6ème</b><span>Logique, robots sur grille et premiers programmes avec Scratch.</span></div></div>
-      <div class="card"><div class="ic">🧑‍💻</div><div><b><span class="tag">TEENS</span>5ème · 4ème · 3ème</b><span>Créer avec l’IA : jeux, images et projets qui ont du sens.</span></div></div>
-      <div class="card"><div class="ic">🤖</div><div><b>Le Robot gardien</b><span>On guide un robot sur une grille avec des instructions et des conditions : c’est ça, un algorithme.</span></div></div>
-      <div class="card"><div class="ic">🧩</div><div><b>Des missions Scratch</b><span>On assemble des blocs pour donner vie à des personnages et des jeux.</span></div></div>
+      <h2>Le club <em>en bref</em></h2>
+      <div class="card sm"><div class="ic">🧒</div><div><b><span class="tag">KIDS</span>CM1 · CM2 · 6ème</b><span>Logique, robots sur grille et premiers programmes.</span></div></div>
+      <div class="card sm"><div class="ic">🧑‍💻</div><div><b><span class="tag">TEENS</span>5ème · 4ème · 3ème</b><span>Créer avec l’IA : jeux, images et projets.</span></div></div>
+      <div class="proj"><div class="pt">Nos projets réalisés</div>
+        <div class="pi">🤖 <b>Le Robot gardien</b> : guider un robot sur une grille avec des instructions et des conditions</div>
+        <div class="pi">🧩 <b>Les missions Scratch</b> : assembler des blocs pour animer personnages et jeux</div>
+        <div class="pi">✨ <b>Créer avec l’IA</b> : inventer des jeux et des images en donnant les bonnes consignes</div>
+      </div>
     </section>
 
     <!-- 6 Explore le stand -->
@@ -149,7 +157,6 @@ p.lead{font-size:16px;line-height:1.45;color:var(--indigo);margin-bottom:14px}
       <div class="card"><div class="ic">♻️</div><div><b>Teste la Poubelle Intelligente</b><span>Montre-lui un déchet et vois si elle le reconnaît.</span></div></div>
       <div class="card"><div class="ic">💬</div><div><b>Pose tes questions</b><span>Notre intervenant t’explique l’IA simplement.</span></div></div>
       <div class="card"><div class="ic">🖥️</div><div><b>Regarde l’IA aux commandes</b><span>Une démonstration en direct sur l’ordinateur du stand.</span></div></div>
-      <button class="btn wa" id="share">📲 Partager le stand sur WhatsApp</button>
       <div class="slogan">Explorer <i>·</i> Apprendre <i>·</i> Comprendre<br><small style="font-weight:600;color:#6b7399">GSFA · Fête des sciences 2026</small></div>
     </section>
 
@@ -175,6 +182,7 @@ function show(i) {
   nx.textContent = i === slides.length - 1 ? '↺ Revoir depuis le début' : 'Suivant →';
   document.getElementById('hint').style.display = i === 0 ? 'block' : 'none';
   slides[i].scrollTop = 0;
+  document.getElementById('app').classList.toggle('first', i === 0);
 }
 document.getElementById('next').onclick = () => show(cur === slides.length - 1 ? 0 : cur + 1);
 document.getElementById('back').onclick = () => show(cur - 1);
@@ -224,12 +232,6 @@ $('qnext').onclick = () => {
 };
 $('qagain').onclick = () => { qi = 0; pts = 0; renderQ(); };
 renderQ();
-
-// ---- Partage WhatsApp ----
-$('share').onclick = () => {
-  const txt = "Viens explorer le stand du Club NumIA à la Fête des sciences du GSFA ! Découvre-le en 1 minute : " + location.href.split('#')[0];
-  location.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
-};
 
 show(parseInt(location.hash.slice(1)) || 0);
 </script>
