@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F2A5C">
+<title>Stand NumIA · GSFA · Fête des sciences 2026</title>
+<meta name="description" content="Découvre le Club NumIA du GSFA en 1 minute avec Numo, notre robot.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--navy:#1F2A5C;--indigo:#3F4A9A;--turq:#1DA6E2;--gold:#F2B632;--bg:#EAF4FB;--ok:#20A36B;--ko:#D8464B}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--navy)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Poppins,sans-serif;color:var(--navy)}
+.app{position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--bg);overflow:hidden;
+  background-image:radial-gradient(rgba(29,166,226,.18) 1.2px,transparent 1.3px);background-size:22px 22px}
+.bars{position:absolute;top:0;left:0;right:0;display:flex;gap:4px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;z-index:5}
+.bar{flex:1;height:4px;border-radius:2px;background:rgba(31,42,92,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--turq);transition:width .35s}
+.bar.done i{width:100%}
+.top{position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.top img{height:30px;background:#fff;border-radius:16px;padding:3px 10px}
+.brand{font-weight:900;font-style:italic;font-size:15px;letter-spacing:.2px}
+.brand .c{color:var(--turq);font-size:11px;margin-right:3px}.brand .n{color:var(--indigo)}.brand .a{color:var(--turq)}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 70px) 20px calc(env(safe-area-inset-bottom) + 86px);
+  display:flex;flex-direction:column;opacity:0;transform:translateX(30px);pointer-events:none;transition:opacity .35s,transform .35s;overflow-y:auto}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide.prev{transform:translateX(-30px)}
+.numo{display:flex;align-items:flex-end;gap:10px;margin-bottom:14px}
+.numo svg{flex:0 0 auto;width:78px;height:auto;animation:bob 2.6s ease-in-out infinite}
+.say{position:relative;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:10px 13px;font-size:15px;line-height:1.35;font-weight:600;box-shadow:0 3px 0 var(--navy)}
+.say:before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:var(--navy)}
+.say:after{content:"";position:absolute;left:-6px;bottom:15px;border:7px solid transparent;border-right-color:#fff}
+h1{font-size:30px;line-height:1.1;font-weight:900;margin:4px 0 8px}
+h2{font-size:23px;line-height:1.15;font-weight:900;margin:0 0 12px}
+h2 em,h1 em{font-style:normal;color:var(--turq)}
+p.lead{font-size:16px;line-height:1.45;color:var(--indigo);margin-bottom:14px}
+.card{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:10px;border:1.5px solid rgba(29,166,226,.35);display:flex;gap:12px;align-items:flex-start}
+.card .ic{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--bg)}
+.card b{display:block;font-size:15.5px;margin-bottom:2px}
+.card span{font-size:14px;color:#4b5580;line-height:1.35}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;border-radius:6px;padding:2px 7px;margin-right:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;margin:4px 6px 4px 0}
+.slogan{margin-top:auto;padding-top:14px;text-align:center;font-weight:800;color:var(--indigo);font-size:15px;letter-spacing:.3px}
+.slogan i{color:var(--gold);font-style:normal}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero svg{width:min(62vw,230px);height:auto;animation:bob 2.6s ease-in-out infinite;margin-bottom:6px}
+.hero .say{margin:8px 0 18px;font-size:17px}
+.hero .say:before,.hero .say:after{display:none}
+.btn{appearance:none;border:0;border-radius:14px;padding:15px 22px;font-size:17px;font-weight:800;background:var(--gold);color:var(--navy);box-shadow:0 4px 0 var(--navy);cursor:pointer;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.btn.wa{background:#25D366;color:#fff;width:100%;margin-top:6px}
+.steps{counter-reset:s}
+.q{background:#fff;border-radius:16px;padding:16px;border:1.5px solid rgba(29,166,226,.35)}
+.q .qn{font-size:13px;font-weight:800;color:var(--turq);margin-bottom:6px}
+.q .qt{font-size:19px;font-weight:800;line-height:1.3;margin-bottom:14px}
+.q .ans{display:flex;gap:10px}
+.q .ans button{flex:1;font-family:inherit;font-size:17px;font-weight:800;padding:14px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.q .ans button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.q .ans button.bad{background:var(--ko);border-color:var(--ko);color:#fff}
+.q .fb{margin-top:12px;font-size:15px;line-height:1.4;display:none}
+.q .fb.show{display:block}
+.qnext{margin-top:14px;width:100%;display:none}
+.score{text-align:center;display:none}
+.score .big{font-size:52px;font-weight:900;color:var(--turq);line-height:1}
+.nav{position:absolute;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:10px;z-index:6;
+  background:linear-gradient(transparent,var(--bg) 35%)}
+.nav button{font-family:inherit;border:0;border-radius:14px;font-size:16px;font-weight:800;padding:14px;cursor:pointer}
+.nav .back{flex:0 0 54px;background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.nav .next{flex:1;background:var(--navy);color:#fff}
+.nav .back[disabled]{opacity:.3}
+.hint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 74px);left:0;right:0;text-align:center;font-size:12px;color:#6b7399;z-index:6;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bars" id="bars"></div>
+  <div class="top"><img src="logo.png" alt="GSFA"><div class="brand"><span class="c">CLUB</span><span class="n">Num</span><span class="a">IA</span></div></div>
+
+  <div class="slides" id="slides">
+
+    <!-- 1 Accueil -->
+    <section class="slide">
+      <div class="hero">
+        <svg data-robot="big" viewBox="0 0 120 130"></svg>
+        <h1>Salut ! Moi c’est <em>Numo</em></h1>
+        <div class="say">Je suis le robot du <b>Club NumIA</b>.<br>Je te fais visiter le stand en 1 minute ⏱️</div>
+        <button class="btn" data-go="next">C’est parti ! →</button>
+      </div>
+    </section>
+
+    <!-- 2 Le club -->
+    <section class="slide">
+      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Le Club NumIA, c’est le club du numérique et de l’IA du GSFA !</div></div>
+      <h2>Deux groupes, <em>une passion</em></h2>
+      <div class="card"><div class="ic">🧒</div><div><b><span class="tag">KIDS</span>CM1 · CM2 · 6ème</b><span>Logique, robots sur grille et premiers programmes avec Scratch.</span></div></div>
+      <div class="card"><div class="ic">🧑‍💻</div><div><b><span class="tag">TEENS</span>5ème · 4ème · 3ème</b><span>Créer avec l’IA : jeux, images et projets qui ont du sens.</span></div></div>
+      <div><span class="pill">📅 Mercredi 15h – 17h</span><span class="pill">📍 Au CDI</span></div>
+      <div class="slogan">Explorer <i>·</i> Apprendre <i>·</i> Comprendre</div>
+    </section>
+
+    <!-- 3 Ce qu'on fait -->
+    <section class="slide">
+      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Ici, on ne fait pas que regarder les écrans : on <b>crée</b> !</div></div>
+      <h2>Ce qu’on fait <em>au club</em></h2>
+      <div class="card"><div class="ic">🤖</div><div><b>Le Robot gardien</b><span>On guide un robot sur une grille avec des instructions et des conditions : c’est ça, un algorithme.</span></div></div>
+      <div class="card"><div class="ic">🧩</div><div><b>Des missions Scratch</b><span>On assemble des blocs pour donner vie à des personnages et des jeux.</span></div></div>
+      <div class="card"><div class="ic">✨</div><div><b>Créer avec l’IA</b><span>On apprend à bien parler à l’IA pour inventer des jeux et des images.</span></div></div>
+      <div class="card"><div class="ic">🏝️</div><div><b>Notre fil rouge</b><span>Le patrimoine comorien : contes, objets, lieux et histoire.</span></div></div>
+    </section>
+
+    <!-- 4 Poubelle intelligente -->
+    <section class="slide">
+      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Sur le stand, essaie notre <b>Poubelle Intelligente</b> !</div></div>
+      <h2>Une IA qui reconnaît <em>les déchets</em> ♻️</h2>
+      <div class="card"><div class="ic">1️⃣</div><div><b>Montre un déchet</b><span>Pose-le devant la caméra du stand : bouteille, canette, papier…</span></div></div>
+      <div class="card"><div class="ic">2️⃣</div><div><b>Le robot l’analyse</b><span>L’IA compare l’image avec tout ce qu’elle a déjà appris.</span></div></div>
+      <div class="card"><div class="ic">3️⃣</div><div><b>Découvre le résultat</b><span>La matière, le temps qu’il met à disparaître dans la nature et comment le recycler.</span></div></div>
+      <div class="card" style="border-color:var(--gold)"><div class="ic">🎓</div><div><b>Elle ne connaît pas ton objet ?</b><span>Apprends-le-lui depuis ton téléphone, puis vois-la progresser !</span></div></div>
+    </section>
+
+    <!-- 5 Quiz -->
+    <section class="slide" id="quiz">
+      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Petit quiz : vrai ou faux ? 🤔</div></div>
+      <h2>L’IA, <em>démystifiée</em></h2>
+      <div class="q" id="qbox">
+        <div class="qn" id="qn"></div>
+        <div class="qt" id="qt"></div>
+        <div class="ans"><button data-a="1">Vrai</button><button data-a="0">Faux</button></div>
+        <div class="fb" id="fb"></div>
+        <button class="btn qnext" id="qnext">Question suivante →</button>
+      </div>
+      <div class="score q" id="score">
+        <div class="big" id="sc"></div>
+        <p class="lead" id="scmsg" style="margin:8px 0 12px"></p>
+        <button class="btn" id="qagain" style="background:#fff">↻ Rejouer</button>
+      </div>
+    </section>
+
+    <!-- 6 Rejoins-nous -->
+    <section class="slide">
+      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Merci de ta visite ! On t’attend au club 💙</div></div>
+      <h2>Rejoins le <em>Club NumIA</em></h2>
+      <div class="card"><div class="ic">📝</div><div><b>Inscriptions au CDI</b><span>Viens chercher la fiche d’inscription et fais-la signer par tes parents.</span></div></div>
+      <div class="card"><div class="ic">👥</div><div><b>15 places par groupe</b><span>KIDS et TEENS : les premiers inscrits sont prioritaires.</span></div></div>
+      <div class="card"><div class="ic">💰</div><div><b>2 000 KMF</b><span>Frais d’inscription.</span></div></div>
+      <button class="btn wa" id="share">📲 Partager sur WhatsApp</button>
+      <div class="slogan">Explorer <i>·</i> Apprendre <i>·</i> Comprendre<br><small style="font-weight:600;color:#6b7399">GSFA · Fête des sciences 2026</small></div>
+    </section>
+
+  </div>
+
+  <div class="hint" id="hint">Touche « Suivant » ou glisse ← pour avancer</div>
+  <div class="nav"><button class="back" id="back" aria-label="Précédent">←</button><button class="next" id="next">Suivant →</button></div>
+</div>
+
+<script>
+// ---- Robot Numo (SVG original) ----
+const ROBOT = `
+<line x1="60" y1="14" x2="60" y2="5" stroke="#1F2A5C" stroke-width="3"/><circle cx="60" cy="5" r="4.5" fill="#F2B632"/>
+<rect x="14" y="27" width="7" height="16" rx="3" fill="#1DA6E2"/><rect x="99" y="27" width="7" height="16" rx="3" fill="#1DA6E2"/>
+<rect x="19" y="13" width="82" height="46" rx="17" fill="#fff" stroke="#3F4A9A" stroke-width="3"/>
+<rect x="27" y="20" width="66" height="32" rx="11" fill="#1F2A5C"/>
+<ellipse class="eye" cx="46" cy="34" rx="6" ry="7.5" fill="#1DA6E2"/><ellipse class="eye" cx="74" cy="34" rx="6" ry="7.5" fill="#1DA6E2"/>
+<circle cx="48" cy="31.5" r="2" fill="#fff"/><circle cx="76" cy="31.5" r="2" fill="#fff"/>
+<path d="M52 44 Q60 50 68 44" fill="none" stroke="#1DA6E2" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="50" y="58" width="20" height="7" rx="2" fill="#1F2A5C"/>
+<rect x="22" y="63" width="76" height="56" rx="16" fill="#3F4A9A"/>
+<rect x="36" y="72" width="48" height="30" rx="7" fill="#fff"/>
+<text x="60" y="92" font-family="system-ui,sans-serif" font-size="13" font-weight="900" font-style="italic" text-anchor="middle"><tspan fill="#3F4A9A">Num</tspan><tspan fill="#1DA6E2">IA</tspan></text>
+<circle cx="45" cy="110" r="3" fill="#F2B632"/><circle cx="60" cy="110" r="3" fill="#1DA6E2"/><circle cx="75" cy="110" r="3" fill="#F2B632"/>
+<rect x="8" y="70" width="12" height="32" rx="6" fill="#3F4A9A"/><rect x="100" y="70" width="12" height="32" rx="6" fill="#3F4A9A"/>
+<rect x="34" y="119" width="16" height="9" rx="4" fill="#1DA6E2"/><rect x="70" y="119" width="16" height="9" rx="4" fill="#1DA6E2"/>`;
+document.querySelectorAll('svg[data-robot]').forEach(s => s.innerHTML = ROBOT);
+
+// ---- Navigation stories ----
+const slides = [...document.querySelectorAll('.slide')];
+const bars = document.getElementById('bars');
+slides.forEach(() => { const b = document.createElement('div'); b.className = 'bar'; b.innerHTML = '<i></i>'; bars.appendChild(b); });
+let cur = 0;
+function show(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k < i); });
+  [...bars.children].forEach((b, k) => b.classList.toggle('done', k <= i));
+  cur = i;
+  document.getElementById('back').disabled = i === 0;
+  const nx = document.getElementById('next');
+  nx.textContent = i === slides.length - 1 ? '↺ Revoir depuis le début' : 'Suivant →';
+  document.getElementById('hint').style.display = i === 0 ? 'block' : 'none';
+  slides[i].scrollTop = 0;
+}
+document.getElementById('next').onclick = () => show(cur === slides.length - 1 ? 0 : cur + 1);
+document.getElementById('back').onclick = () => show(cur - 1);
+document.querySelectorAll('[data-go="next"]').forEach(b => b.onclick = () => show(cur + 1));
+let x0 = null, y0 = null;
+document.getElementById('slides').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+document.getElementById('slides').addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
+  x0 = null;
+}, { passive: true });
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+
+// ---- Quiz ----
+const Q = [
+  { t: "L’IA pense comme un humain.", a: 0, e: "<b>Faux !</b> L’IA ne pense pas : elle repère des ressemblances dans des milliers d’exemples pour faire la meilleure supposition." },
+  { t: "Une IA apprend grâce à des exemples.", a: 1, e: "<b>Vrai !</b> Plus on lui montre de bons exemples, plus elle devient précise. C’est ce que fait notre Poubelle Intelligente." },
+  { t: "L’IA peut se tromper.", a: 1, e: "<b>Vrai !</b> Elle peut faire des erreurs. Il faut donc toujours vérifier ce qu’elle dit avec son propre esprit critique." }
+];
+let qi = 0, pts = 0, answered = false;
+const $ = id => document.getElementById(id);
+function renderQ() {
+  answered = false;
+  $('qn').textContent = `Question ${qi + 1} / ${Q.length}`;
+  $('qt').textContent = Q[qi].t;
+  $('fb').className = 'fb'; $('qnext').style.display = 'none';
+  document.querySelectorAll('.ans button').forEach(b => b.className = '');
+  $('qbox').style.display = 'block'; $('score').style.display = 'none';
+}
+document.querySelectorAll('.ans button').forEach(b => b.onclick = () => {
+  if (answered) return; answered = true;
+  const v = +b.dataset.a, ok = v === Q[qi].a;
+  if (ok) pts++;
+  b.className = ok ? 'good' : 'bad';
+  if (!ok) document.querySelector(`.ans button[data-a="${Q[qi].a}"]`).className = 'good';
+  $('fb').innerHTML = (ok ? '🎉 ' : '🙂 ') + Q[qi].e; $('fb').className = 'fb show';
+  $('qnext').textContent = qi < Q.length - 1 ? 'Question suivante →' : 'Voir mon score →';
+  $('qnext').style.display = 'block';
+});
+$('qnext').onclick = () => {
+  qi++;
+  if (qi < Q.length) return renderQ();
+  $('qbox').style.display = 'none'; $('score').style.display = 'block';
+  $('sc').textContent = `${pts} / ${Q.length}`;
+  $('scmsg').innerHTML = pts === 3 ? 'Bravo, tu as tout compris ! 🏆<br>Tu es prêt(e) pour le Club NumIA.' : pts === 2 ? 'Très bien ! 👏<br>Viens poser tes questions sur le stand.' : 'Pas grave ! 💪<br>C’est justement pour ça que le club existe.';
+};
+$('qagain').onclick = () => { qi = 0; pts = 0; renderQ(); };
+renderQ();
+
+// ---- Partage WhatsApp ----
+$('share').onclick = () => {
+  const txt = "J’ai visité le stand du Club NumIA du GSFA à la Fête des sciences ! Découvre-le en 1 minute : " + location.href.split('#')[0];
+  location.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+};
+
+show(parseInt(location.hash.slice(1)) || 0);
+</script>
+</body>
+</html>
