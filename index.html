@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1F2A5C">
 <title>Stand NumIA · GSFA · Fête des sciences 2026</title>
-<meta name="description" content="Découvre le Club NumIA du GSFA en 1 minute avec Numo, notre robot.">
+<meta name="description" content="Découvre le stand du Club NumIA du GSFA en 1 minute.">
 <link rel="icon" href="logo.png">
 <style>
 :root{--navy:#1F2A5C;--indigo:#3F4A9A;--turq:#1DA6E2;--gold:#F2B632;--bg:#EAF4FB;--ok:#20A36B;--ko:#D8464B}
@@ -28,7 +28,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Poppins,sans-serif;co
 .slide.on{opacity:1;transform:none;pointer-events:auto}
 .slide.prev{transform:translateX(-30px)}
 .numo{display:flex;align-items:flex-end;gap:10px;margin-bottom:14px}
-.numo svg{flex:0 0 auto;width:78px;height:auto;animation:bob 2.6s ease-in-out infinite}
+.numo .rb{flex:0 0 auto;width:74px;height:auto;animation:bob 2.6s ease-in-out infinite}
 .say{position:relative;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:10px 13px;font-size:15px;line-height:1.35;font-weight:600;box-shadow:0 3px 0 var(--navy)}
 .say:before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:var(--navy)}
 .say:after{content:"";position:absolute;left:-6px;bottom:15px;border:7px solid transparent;border-right-color:#fff}
@@ -45,7 +45,7 @@ p.lead{font-size:16px;line-height:1.45;color:var(--indigo);margin-bottom:14px}
 .slogan{margin-top:auto;padding-top:14px;text-align:center;font-weight:800;color:var(--indigo);font-size:15px;letter-spacing:.3px}
 .slogan i{color:var(--gold);font-style:normal}
 .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.hero svg{width:min(62vw,230px);height:auto;animation:bob 2.6s ease-in-out infinite;margin-bottom:6px}
+.hero .rb{width:min(58vw,230px);height:auto;animation:bob 2.6s ease-in-out infinite;margin-bottom:6px}
 .hero .say{margin:8px 0 18px;font-size:17px}
 .hero .say:before,.hero .say:after{display:none}
 .btn{appearance:none;border:0;border-radius:14px;padding:15px 22px;font-size:17px;font-weight:800;background:var(--gold);color:var(--navy);box-shadow:0 4px 0 var(--navy);cursor:pointer;font-family:inherit}
@@ -87,46 +87,36 @@ p.lead{font-size:16px;line-height:1.45;color:var(--indigo);margin-bottom:14px}
     <!-- 1 Accueil -->
     <section class="slide">
       <div class="hero">
-        <svg data-robot="big" viewBox="0 0 120 130"></svg>
-        <h1>Salut ! Moi c’est <em>Numo</em></h1>
-        <div class="say">Je suis le robot du <b>Club NumIA</b>.<br>Je te fais visiter le stand en 1 minute ⏱️</div>
+        <img class="rb big" src="robot.png" alt="Robot du Club NumIA">
+        <h1>Bienvenue sur le stand <em>NumIA</em> !</h1>
+        <div class="say">Je te fais découvrir notre stand en 1 minute ⏱️</div>
         <button class="btn" data-go="next">C’est parti ! →</button>
       </div>
     </section>
 
-    <!-- 2 Le club -->
+    <!-- 2 Au programme du stand -->
     <section class="slide">
-      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Le Club NumIA, c’est le club du numérique et de l’IA du GSFA !</div></div>
-      <h2>Deux groupes, <em>une passion</em></h2>
-      <div class="card"><div class="ic">🧒</div><div><b><span class="tag">KIDS</span>CM1 · CM2 · 6ème</b><span>Logique, robots sur grille et premiers programmes avec Scratch.</span></div></div>
-      <div class="card"><div class="ic">🧑‍💻</div><div><b><span class="tag">TEENS</span>5ème · 4ème · 3ème</b><span>Créer avec l’IA : jeux, images et projets qui ont du sens.</span></div></div>
-      <div><span class="pill">📅 Mercredi 15h – 17h</span><span class="pill">📍 Au CDI</span></div>
-      <div class="slogan">Explorer <i>·</i> Apprendre <i>·</i> Comprendre</div>
+      <div class="numo"><img class="rb" src="robot.png" alt="Robot du Club NumIA"><div class="say">Voici tout ce que tu peux faire sur notre stand !</div></div>
+      <h2>Au programme <em>du stand</em></h2>
+      <div class="card"><div class="ic">♻️</div><div><b>La Poubelle Intelligente</b><span>Une IA qui reconnaît les déchets devant toi, en direct.</span></div></div>
+      <div class="card"><div class="ic">🖥️</div><div><b>L’IA aux commandes</b><span>Regarde une IA piloter un ordinateur toute seule : dossiers, fichiers, commandes vocales.</span></div></div>
+      <div class="card"><div class="ic">💬</div><div><b>L’IA démystifiée</b><span>Un professionnel du numérique répond à toutes tes questions sur l’IA.</span></div></div>
+      <div class="card"><div class="ic">🧒</div><div><b>Les élèves du club</b><span>Ils te présentent ce qu’ils ont créé au Club NumIA.</span></div></div>
     </section>
 
-    <!-- 3 Ce qu'on fait -->
+    <!-- 3 Poubelle intelligente -->
     <section class="slide">
-      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Ici, on ne fait pas que regarder les écrans : on <b>crée</b> !</div></div>
-      <h2>Ce qu’on fait <em>au club</em></h2>
-      <div class="card"><div class="ic">🤖</div><div><b>Le Robot gardien</b><span>On guide un robot sur une grille avec des instructions et des conditions : c’est ça, un algorithme.</span></div></div>
-      <div class="card"><div class="ic">🧩</div><div><b>Des missions Scratch</b><span>On assemble des blocs pour donner vie à des personnages et des jeux.</span></div></div>
-      <div class="card"><div class="ic">✨</div><div><b>Créer avec l’IA</b><span>On apprend à bien parler à l’IA pour inventer des jeux et des images.</span></div></div>
-      <div class="card"><div class="ic">🏝️</div><div><b>Notre fil rouge</b><span>Le patrimoine comorien : contes, objets, lieux et histoire.</span></div></div>
-    </section>
-
-    <!-- 4 Poubelle intelligente -->
-    <section class="slide">
-      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Sur le stand, essaie notre <b>Poubelle Intelligente</b> !</div></div>
+      <div class="numo"><img class="rb" src="robot.png" alt="Robot du Club NumIA"><div class="say">Commence par essayer notre <b>Poubelle Intelligente</b> !</div></div>
       <h2>Une IA qui reconnaît <em>les déchets</em> ♻️</h2>
       <div class="card"><div class="ic">1️⃣</div><div><b>Montre un déchet</b><span>Pose-le devant la caméra du stand : bouteille, canette, papier…</span></div></div>
-      <div class="card"><div class="ic">2️⃣</div><div><b>Le robot l’analyse</b><span>L’IA compare l’image avec tout ce qu’elle a déjà appris.</span></div></div>
+      <div class="card"><div class="ic">2️⃣</div><div><b>L’IA l’analyse</b><span>Elle compare l’image avec tout ce qu’elle a déjà appris.</span></div></div>
       <div class="card"><div class="ic">3️⃣</div><div><b>Découvre le résultat</b><span>La matière, le temps qu’il met à disparaître dans la nature et comment le recycler.</span></div></div>
       <div class="card" style="border-color:var(--gold)"><div class="ic">🎓</div><div><b>Elle ne connaît pas ton objet ?</b><span>Apprends-le-lui depuis ton téléphone, puis vois-la progresser !</span></div></div>
     </section>
 
-    <!-- 5 Quiz -->
+    <!-- 4 Quiz -->
     <section class="slide" id="quiz">
-      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Petit quiz : vrai ou faux ? 🤔</div></div>
+      <div class="numo"><img class="rb" src="robot.png" alt="Robot du Club NumIA"><div class="say">Petit quiz : vrai ou faux ? 🤔</div></div>
       <h2>L’IA, <em>démystifiée</em></h2>
       <div class="q" id="qbox">
         <div class="qn" id="qn"></div>
@@ -142,14 +132,24 @@ p.lead{font-size:16px;line-height:1.45;color:var(--indigo);margin-bottom:14px}
       </div>
     </section>
 
-    <!-- 6 Rejoins-nous -->
+    <!-- 5 Le club -->
     <section class="slide">
-      <div class="numo"><svg data-robot viewBox="0 0 120 130"></svg><div class="say">Merci de ta visite ! On t’attend au club 💙</div></div>
-      <h2>Rejoins le <em>Club NumIA</em></h2>
-      <div class="card"><div class="ic">📝</div><div><b>Inscriptions au CDI</b><span>Viens chercher la fiche d’inscription et fais-la signer par tes parents.</span></div></div>
-      <div class="card"><div class="ic">👥</div><div><b>15 places par groupe</b><span>KIDS et TEENS : les premiers inscrits sont prioritaires.</span></div></div>
-      <div class="card"><div class="ic">💰</div><div><b>2 000 KMF</b><span>Frais d’inscription.</span></div></div>
-      <button class="btn wa" id="share">📲 Partager sur WhatsApp</button>
+      <div class="numo"><img class="rb" src="robot.png" alt="Robot du Club NumIA"><div class="say">Le Club NumIA, c’est le club du numérique et de l’IA au GSFA</div></div>
+      <h2>Qui tient <em>ce stand ?</em></h2>
+      <div class="card"><div class="ic">🧒</div><div><b><span class="tag">KIDS</span>CM1 · CM2 · 6ème</b><span>Logique, robots sur grille et premiers programmes avec Scratch.</span></div></div>
+      <div class="card"><div class="ic">🧑‍💻</div><div><b><span class="tag">TEENS</span>5ème · 4ème · 3ème</b><span>Créer avec l’IA : jeux, images et projets qui ont du sens.</span></div></div>
+      <div class="card"><div class="ic">🤖</div><div><b>Le Robot gardien</b><span>On guide un robot sur une grille avec des instructions et des conditions : c’est ça, un algorithme.</span></div></div>
+      <div class="card"><div class="ic">🧩</div><div><b>Des missions Scratch</b><span>On assemble des blocs pour donner vie à des personnages et des jeux.</span></div></div>
+    </section>
+
+    <!-- 6 Explore le stand -->
+    <section class="slide">
+      <div class="numo"><img class="rb" src="robot.png" alt="Robot du Club NumIA"><div class="say">À toi de jouer ! Viens explorer le stand 👀</div></div>
+      <h2>Explore <em>le stand</em></h2>
+      <div class="card"><div class="ic">♻️</div><div><b>Teste la Poubelle Intelligente</b><span>Montre-lui un déchet et vois si elle le reconnaît.</span></div></div>
+      <div class="card"><div class="ic">💬</div><div><b>Pose tes questions</b><span>Notre intervenant t’explique l’IA simplement.</span></div></div>
+      <div class="card"><div class="ic">🖥️</div><div><b>Regarde l’IA aux commandes</b><span>Une démonstration en direct sur l’ordinateur du stand.</span></div></div>
+      <button class="btn wa" id="share">📲 Partager le stand sur WhatsApp</button>
       <div class="slogan">Explorer <i>·</i> Apprendre <i>·</i> Comprendre<br><small style="font-weight:600;color:#6b7399">GSFA · Fête des sciences 2026</small></div>
     </section>
 
@@ -160,24 +160,6 @@ p.lead{font-size:16px;line-height:1.45;color:var(--indigo);margin-bottom:14px}
 </div>
 
 <script>
-// ---- Robot Numo (SVG original) ----
-const ROBOT = `
-<line x1="60" y1="14" x2="60" y2="5" stroke="#1F2A5C" stroke-width="3"/><circle cx="60" cy="5" r="4.5" fill="#F2B632"/>
-<rect x="14" y="27" width="7" height="16" rx="3" fill="#1DA6E2"/><rect x="99" y="27" width="7" height="16" rx="3" fill="#1DA6E2"/>
-<rect x="19" y="13" width="82" height="46" rx="17" fill="#fff" stroke="#3F4A9A" stroke-width="3"/>
-<rect x="27" y="20" width="66" height="32" rx="11" fill="#1F2A5C"/>
-<ellipse class="eye" cx="46" cy="34" rx="6" ry="7.5" fill="#1DA6E2"/><ellipse class="eye" cx="74" cy="34" rx="6" ry="7.5" fill="#1DA6E2"/>
-<circle cx="48" cy="31.5" r="2" fill="#fff"/><circle cx="76" cy="31.5" r="2" fill="#fff"/>
-<path d="M52 44 Q60 50 68 44" fill="none" stroke="#1DA6E2" stroke-width="2.4" stroke-linecap="round"/>
-<rect x="50" y="58" width="20" height="7" rx="2" fill="#1F2A5C"/>
-<rect x="22" y="63" width="76" height="56" rx="16" fill="#3F4A9A"/>
-<rect x="36" y="72" width="48" height="30" rx="7" fill="#fff"/>
-<text x="60" y="92" font-family="system-ui,sans-serif" font-size="13" font-weight="900" font-style="italic" text-anchor="middle"><tspan fill="#3F4A9A">Num</tspan><tspan fill="#1DA6E2">IA</tspan></text>
-<circle cx="45" cy="110" r="3" fill="#F2B632"/><circle cx="60" cy="110" r="3" fill="#1DA6E2"/><circle cx="75" cy="110" r="3" fill="#F2B632"/>
-<rect x="8" y="70" width="12" height="32" rx="6" fill="#3F4A9A"/><rect x="100" y="70" width="12" height="32" rx="6" fill="#3F4A9A"/>
-<rect x="34" y="119" width="16" height="9" rx="4" fill="#1DA6E2"/><rect x="70" y="119" width="16" height="9" rx="4" fill="#1DA6E2"/>`;
-document.querySelectorAll('svg[data-robot]').forEach(s => s.innerHTML = ROBOT);
-
 // ---- Navigation stories ----
 const slides = [...document.querySelectorAll('.slide')];
 const bars = document.getElementById('bars');
@@ -238,14 +220,14 @@ $('qnext').onclick = () => {
   if (qi < Q.length) return renderQ();
   $('qbox').style.display = 'none'; $('score').style.display = 'block';
   $('sc').textContent = `${pts} / ${Q.length}`;
-  $('scmsg').innerHTML = pts === 3 ? 'Bravo, tu as tout compris ! 🏆<br>Tu es prêt(e) pour le Club NumIA.' : pts === 2 ? 'Très bien ! 👏<br>Viens poser tes questions sur le stand.' : 'Pas grave ! 💪<br>C’est justement pour ça que le club existe.';
+  $('scmsg').innerHTML = pts === 3 ? 'Bravo, tu as tout compris ! 🏆<br>Viens le prouver sur le stand.' : pts === 2 ? 'Très bien ! 👏<br>Viens poser tes questions sur le stand.' : 'Pas grave ! 💪<br>Notre intervenant t’explique tout sur le stand.';
 };
 $('qagain').onclick = () => { qi = 0; pts = 0; renderQ(); };
 renderQ();
 
 // ---- Partage WhatsApp ----
 $('share').onclick = () => {
-  const txt = "J’ai visité le stand du Club NumIA du GSFA à la Fête des sciences ! Découvre-le en 1 minute : " + location.href.split('#')[0];
+  const txt = "Viens explorer le stand du Club NumIA à la Fête des sciences du GSFA ! Découvre-le en 1 minute : " + location.href.split('#')[0];
   location.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
 };
 
